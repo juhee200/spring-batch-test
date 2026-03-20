@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: batch-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: batchdb
+      POSTGRES_USER: batch
+      POSTGRES_PASSWORD: batch
+    volumes:
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  mysql:
+    image: mysql:8.0
+    container_name: batch-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: batchdb
+      MYSQL_ROOT_PASSWORD: batch
+    volumes:
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew compileKotlin:*)",
+      "Bash(./gradlew bootRun:*)",
+      "Bash(/usr/libexec/java_home:*)",
+      "Bash(while read f)",
+      "Bash(do echo \"=== $f ===\")",
+      "Read(//Users/joohui.lee/IdeaProjects/spring-batch-test/**)",
+      "Bash(done)",
+      "Bash(\"$f\" -version)"
+    ]
+  }
+}
