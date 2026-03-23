@@ -46,7 +46,8 @@ class JdbcPagingMemoryProofJobConfig(
             .selectClause("SELECT id, name, price")
             .fromClause("FROM product")
             .sortKeys(mapOf("id" to Order.ASCENDING))
-            .pageSize(3)
+// pageSize를 안 넣어도 기본값이 10
+//            .pageSize(3)
             .rowMapper(DataClassRowMapper(Product::class.java))
             .build()
     }
